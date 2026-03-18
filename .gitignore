@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Next.js
+.next
+app/tailwind-out.css
+
+# App data
+data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

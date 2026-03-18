@@ -38,7 +38,9 @@
       "Bash(node -e \"const {heroui} = require\\(''./node_modules/@heroui/theme/dist/plugin.js''\\); console.log\\(typeof heroui\\);\")",
       "Bash(node -e \"const t = require\\(''./node_modules/@heroui/theme/dist/index.js''\\); const keys = Object.keys\\(t\\); console.log\\(''type:'', typeof t, ''keys:'', keys.slice\\(0, 10\\)\\); console.log\\(''default type:'', typeof t.default\\);\")",
       "Bash(node -e \"const {heroui} = require\\(''./node_modules/@heroui/theme/dist/plugin.js''\\); const result = heroui\\(\\); console.log\\(typeof result, Object.keys\\(result || {}\\).slice\\(0,5\\)\\);\")",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000/api/leads)",
+      "Bash(curl -s -X POST http://localhost:3000/api/leads -H \"Content-Type: application/json\" -d \"{\"\"name\"\":\"\"Juan Pérez\"\",\"\"email\"\":\"\"juan@example.com\"\",\"\"phone\"\":\"\"+54 11 1234-5678\"\",\"\"message\"\":\"\"Necesito asesoramiento legal urgente.\"\"}\")"
     ]
   }
 }
