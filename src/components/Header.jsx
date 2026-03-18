@@ -1,4 +1,7 @@
+'use client';
+
 import { useState } from 'react';
+import Link from 'next/link';
 
 const NAV_LINKS = [
   { label: 'Home',     href: '/#home' },
@@ -7,14 +10,8 @@ const NAV_LINKS = [
   { label: 'Contact',  href: '/#contact' },
 ];
 
-export default function Header({ navigate }) {
+export default function Header() {
   const [open, setOpen] = useState(false);
-
-  function handleNavigate(e, path) {
-    e.preventDefault();
-    setOpen(false);
-    navigate(path);
-  }
 
   return (
     <header className="header">
@@ -40,13 +37,9 @@ export default function Header({ navigate }) {
             {label}
           </a>
         ))}
-        <a
-          href="/leads"
-          className="header__link header__link--leads"
-          onClick={e => handleNavigate(e, '/leads')}
-        >
+        <Link href="/leads" className="header__link header__link--leads" onClick={() => setOpen(false)}>
           Leads
-        </a>
+        </Link>
       </nav>
     </header>
   );

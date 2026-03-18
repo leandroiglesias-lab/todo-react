@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 40, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/LEANDRO/todo-react/app/api/leads/route.js"],"sourcesContent":["// In-memory store — persists while the server is running\nconst leadsStore = [];\n\nexport async function GET() {\n  return Response.json(leadsStore);\n}\n\nexport async function POST(request) {\n  try {\n    const lead = await request.json();\n    lead.id = Date.now();\n    leadsStore.push(lead);\n    return Response.json(lead, { status: 201 });\n  } catch {\n    return Response.json({ error: 'Invalid JSON' }, { status: 400 });\n  }\n}\n"],"names":["leadsStore","GET","Response","json","POST","request","lead","id","Date","now","push","status","error"],"mappings":";;;;;;AAAA,yDAAyD;AACzD,MAAMA,aAAa,EAAE;AAEd,eAAeC;IACpB,OAAOC,SAASC,IAAI,CAACH;AACvB;AAEO,eAAeI,KAAKC,OAAO;IAChC,IAAI;QACF,MAAMC,OAAO,MAAMD,QAAQF,IAAI;QAC/BG,KAAKC,EAAE,GAAGC,KAAKC,GAAG;QAClBT,WAAWU,IAAI,CAACJ;QAChB,OAAOJ,SAASC,IAAI,CAACG,MAAM;YAAEK,QAAQ;QAAI;IAC3C,EAAE,OAAM;QACN,OAAOT,SAASC,IAAI,CAAC;YAAES,OAAO;QAAe,GAAG;YAAED,QAAQ;QAAI;IAChE;AACF"}}]
+}

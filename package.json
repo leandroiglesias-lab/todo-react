@@ -2,34 +2,36 @@
   "name": "todo-react",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "tw:build": "tailwindcss -i ./styles/tailwind-input.css -o ./app/tailwind-out.css --minify",
+    "tw:watch": "tailwindcss -i ./styles/tailwind-input.css -o ./app/tailwind-out.css --watch",
+    "prebuild": "npm run tw:build",
+    "predev": "npm run tw:build",
+    "dev": "concurrently \"next dev\" \"npm run tw:watch\"",
+    "dev:next": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
   "dependencies": {
     "@heroui/react": "^2.8.10",
     "framer-motion": "^12.38.0",
+    "next": "^16.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
-    "@tailwindcss/vite": "^4.2.2",
+    "@tailwindcss/cli": "^4.2.2",
+    "@tailwindcss/postcss": "^4.2.2",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.0",
-    "autoprefixer": "^10.4.27",
+    "concurrently": "^9.2.1",
     "eslint": "^9.39.4",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
+    "eslint-config-next": "^16.2.0",
     "globals": "^17.4.0",
     "postcss": "^8.5.8",
-    "tailwindcss": "^4.2.2",
-    "typescript": "^5.9.3",
-    "vite": "^8.0.0"
+    "tailwindcss": "^4.2.2"
   }
 }
