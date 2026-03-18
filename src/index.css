@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@source "../node_modules/@heroui/theme/dist";
+@plugin "@heroui/theme";
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f7f4ef;
+  color: #1a1a2e;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}

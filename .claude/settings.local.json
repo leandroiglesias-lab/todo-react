@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c/Users/LEANDRO/todo-react -maxdepth 2 -name *.json -o -name components.json)",
+      "Bash(npm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where npm:*)"
+    ]
+  }
+}
