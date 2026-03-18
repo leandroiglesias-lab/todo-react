@@ -44,7 +44,6 @@ __turbopack_context__.s([
     "POST",
     ()=>POST
 ]);
-// In-memory store — persists while the server is running
 const leadsStore = [];
 async function GET() {
     return Response.json(leadsStore);
